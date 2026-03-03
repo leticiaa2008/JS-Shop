@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.cdnfonts.com/css/aletriat" rel="stylesheet">
+  
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Checkout Inteligente</h1>
+
+    <div class="card">
+      <label>Preço</label>
+      <input type="text" id="inputPreco" value="125.50">
+
+      <label>Quantidade</label>
+      <input type="text" id="inputQtd" value="3">
+
+      <label>Aplicar Cupom (true/false)</label>
+      <input type="text" id="inputCupom" value="true">
+
+      <button onclick="calcular()">Calcular</button>
+
+      <h2 id="resultado">Total: R$ 0,00</h2>
+    </div>
+
+  </div>
+
+  <script>
+    function calcular() {
+      let preco = parseFloat(document.getElementById("inputPreco").value);
+
+      let quantidade = parseInt(document.getElementById("inputQtd").value);
+
+      
+      let cupom = document.getElementById("inputCupom").value.toLowerCase() === "true";
+
+      if (isNaN(preco) || isNaN(quantidade)) {
+        document.getElementById("resultado").innerText = "Erro: valor inválido (NaN)";
+        return;
+      }
+
+      let subtotal = preco * quantidade;
+
+      if (cupom) {
+        subtotal *= 0.9;
+      }
+
+      let total = subtotal.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      
+  console.log("Preço:", preco);
+  console.log("Quantidade:", quantidade);
+  console.log("Cupom aplicado:", cupom);
+  console.log("Total final:", total);
+
+      document.getElementById("resultado").innerText = "Total: " + total;
+    }
+  </script>
+
+</body>
+</html>
